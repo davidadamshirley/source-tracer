@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore where the parts of an everyday product may come from, then turn the findings into a 60-second Short.">
+  <title>Source Tracer · Built with Grok</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="shell top"><a class="wordmark" href="./"><span class="symbol" aria-hidden="true">◎</span> Source Tracer</a><a href="https://davidadamshirley.github.io/portfolio/">Portfolio ↗</a></header>
+  <main class="shell">
+    <section class="hero">
+      <h1>Follow the materials behind everyday products.</h1>
+      <p>Explore where the parts of an everyday product may come from, then turn the findings into a 60-second Short.</p>
+    </section>
+    <div class="workspace">
+      <section class="card controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Trace a product</h2>
+        <form id="form">
+          <fieldset class="mode"><legend>Mode</legend>
+            <label><input type="radio" name="mode" value="sample" checked> Sample</label>
+            <label><input type="radio" name="mode" value="live"> Live</label>
+          </fieldset>
+          <div id="live-settings" hidden>
+            <label for="key">xAI API key</label>
+            <input id="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="privacy">
+            <p class="muted small" id="privacy">Your key goes only from your browser directly to api.x.ai.</p>
+            <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+            <label for="model">Model</label>
+            <input id="model" value="grok-4.7" maxlength="100" spellcheck="false">
+            <label class="check"><input type="checkbox" id="no-search" aria-describedby="offline-description"> No web search</label>
+            <p class="muted small" id="offline-description">model knowledge (cutoff May 2026), not live</p>
+            
+          </div>
+          <label for="query">Product</label>
+          <input id="query" maxlength="200" placeholder="e.g. Smartphone" required>
+          <button class="primary" id="submit" type="submit">Trace product</button>
+        </form>
+        <div class="examples"><h3>Load an example</h3><div id="examples"></div></div>
+        <p id="status" role="status"></p>
+      </section>
+      <section class="card result" id="result" aria-labelledby="result-title" aria-busy="false">
+        <p id="banner" class="banner">Sample mode: example data, not live Grok output</p>
+        <h2 id="result-title"></h2>
+        <div id="summary"></div>
+        <h3 id="visual-title">Origin map</h3>
+        <div id="map" aria-label="Interactive map of illustrative component origins"></div><p id="visual-status" class="muted" role="status">Lines connect approximate origins to a fixed example destination. Location access is never used.</p>
+        <section id="details"></section>
+      </section>
+    </div>
+  </main>
+  <footer class="shell">
+    Built with Grok (xAI API) by David Adam Shirley · <a href="https://x.com/xdas83">@xdas83</a> · <a href="https://github.com/davidadamshirley/source-tracer">MIT</a> · <a href="https://davidadamshirley.github.io/portfolio/">Portfolio</a>
+  </footer>
+</body>
+</html>
